@@ -11,8 +11,16 @@
         <h1>{{ plant.name }}</h1>
         <p class="muted">{{ plant.get_category_display }}</p>
         <p class="muted">{{ plant.about|linebreaksbr }}</p>
-        {% if plant.native_to %}
-            <p><strong>Native to:</strong><br>{{ plant.native_to }}</p>
+        {% if countries %}
+            <p><strong>Native to:</strong></p>
+            <div class="country-chips">
+                {% for country in countries %}
+                    <a href="{% url 'plants:country_plants_view' country.id %}" class="country-chip">
+                        <img src="{{ country.flag.url }}" alt="" class="flag flag-sm">
+                        {{ country.name }}
+                    </a>
+                {% endfor %}
+            </div>
         {% endif %}
         <p><strong>Is Edible:</strong> {{ plant.is_edible|yesno:"Yes,No" }}</p>
         <p><strong>Used For:</strong><br>{{ plant.used_for|linebreaksbr }}</p>

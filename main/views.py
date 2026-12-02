@@ -9,7 +9,7 @@ from .models import Contact
 
 def home_view(request: HttpRequest):
     # Latest 3 plants only
-    plants = Plant.objects.all()[0:3]
+    plants = Plant.objects.prefetch_related("countries")[0:3]
     return render(request, "main/index.html", {"plants": plants})
 
 

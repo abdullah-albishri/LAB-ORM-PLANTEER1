@@ -13,13 +13,19 @@
                 <option value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
             {% endfor %}
         </select>
+        <select name="country" aria-label="Country">
+            <option value="">All countries</option>
+            {% for country in countries %}
+                <option value="{{ country.id }}" {% if country.id|stringformat:"s" == selected_country %}selected{% endif %}>{{ country.name }}</option>
+            {% endfor %}
+        </select>
         <select name="is_edible" aria-label="Is edible">
             <option value="">Edible &amp; non-edible</option>
             <option value="yes" {% if selected_edible == 'yes' %}selected{% endif %}>Edible only</option>
             <option value="no" {% if selected_edible == 'no' %}selected{% endif %}>Non-edible only</option>
         </select>
         <button type="submit" class="btn btn-dark">Filter</button>
-        {% if selected_category or selected_edible %}
+        {% if selected_category or selected_edible or selected_country %}
             <a href="{% url 'plants:all_plants_view' %}" class="btn btn-light">Clear</a>
         {% endif %}
     </form>

@@ -1,4 +1,4 @@
-<div class="field{% if field.errors %} has-error{% endif %}{% if field.field.widget.input_type == 'checkbox' %} field-check{% endif %}">
+<div class="field{% if field.errors %} has-error{% endif %}{% if field.field.widget.allow_multiple_selected %} field-multi{% elif field.field.widget.input_type == 'checkbox' %} field-check{% endif %}">
     <label for="{{ field.id_for_label }}">{{ field.label }}</label>
     {{ field }}
     {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}

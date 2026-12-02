@@ -6,17 +6,17 @@ from .models import Comment, Plant
 class PlantForm(forms.ModelForm):
     class Meta:
         model = Plant
-        fields = ["name", "about", "used_for", "native_to", "category", "is_edible", "image"]
+        fields = ["name", "about", "used_for", "countries", "category", "is_edible", "image"]
         labels = {
             "used_for": "Used for",
-            "native_to": "Native to",
+            "countries": "Native to",
             "is_edible": "Is edible",
         }
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "e.g. Date Palm"}),
             "about": forms.Textarea(attrs={"rows": 4, "placeholder": "A brief description of the plant"}),
             "used_for": forms.Textarea(attrs={"rows": 3, "placeholder": "What is this plant used for?"}),
-            "native_to": forms.TextInput(attrs={"placeholder": "e.g. Saudi Arabia, Iraq, Egypt"}),
+            "countries": forms.CheckboxSelectMultiple(),
         }
 
 

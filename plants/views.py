@@ -4,11 +4,16 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .forms import CommentForm, PlantForm
-from .models import Plant
+from .models import Country, Plant
 
 
 def all_plants_view(request: HttpRequest):
-    plants = Plant.objects.all()
+    plants = Plant.objects.prefetch_related("countries")
+
+    # Filtering by country (many-to-many)
+    country = request.GET.get("country", "")
+    if country.isdigit():
+        plants = plants.filter(countries__id=country)
 
     # Filtering by category
     category = request.GET.get("category", "")
@@ -25,6 +30,8 @@ def all_plants_view(request: HttpRequest):
     return render(request, "plants/all_plants.html", {
         "plants": plants,
         "categories": Plant.Category.choices,
+        "countries": Country.objects.all(),
+        "selected_country": country,
         "selected_category": category,
         "selected_edible": is_edible,
     })
@@ -44,10 +51,15 @@ def plant_detail_view(request: HttpRequest, plant_id: int):
         comment_form = CommentForm()
 
     # Related plants: same category, excluding this plant
-    related_plants = Plant.objects.filter(category=plant.category).exclude(pk=plant.pk)[0:3]
+    related_plants = (
+        Plant.objects.filter(category=plant.category)
+        .exclude(pk=plant.pk)
+        .prefetch_related("countries")[0:3]
+    )
 
     return render(request, "plants/plant_detail.html", {
         "plant": plant,
+        "countries": plant.countries.all(),
         "related_plants": related_plants,
         "comments": plant.comments.all(),
         "comment_form": comment_form,
@@ -97,6 +109,14 @@ def search_plants_view(request: HttpRequest):
     if search:
         plants = Plant.objects.filter(
             Q(name__icontains=search) | Q(about__icontains=search) | Q(used_for__icontains=search)
-        )
+            | Q(countries__name__icontains=search)
+        ).distinct().prefetch_related("countries")
 
     return render(request, "plants/search.html", {"plants": plants, "search": search})
+
+
+def country_plants_view(request: HttpRequest, country_id: int):
+    country = get_object_or_404(Country, pk=country_id)
+    # Reverse side of the many-to-many relation (related_name="plants")
+    plants = country.plants.prefetch_related("countries")
+    return render(request, "plants/country_plants.html", {"country": country, "plants": plants})

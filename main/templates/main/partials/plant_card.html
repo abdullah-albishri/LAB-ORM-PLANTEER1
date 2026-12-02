@@ -1,3 +1,7 @@
+{% comment %}
+    Unified plant card, used everywhere with:  {% include 'main/partials/plant_card.html' %}
+    Expects a `plant` variable in the context.
+{% endcomment %}
 <a href="{% url 'plants:plant_detail_view' plant.id %}" class="plant-card">
     <div class="plant-card-img">
         <img src="{{ plant.image.url }}" alt="{{ plant.name }}" loading="lazy">
@@ -5,4 +9,13 @@
     <h3>{{ plant.name }}</h3>
     <p class="muted small">{{ plant.about|truncatechars:70 }}</p>
     <p class="small strong">{{ plant.get_category_display }}{% if plant.is_edible %} · <span class="tag">Edible</span>{% endif %}</p>
+    {% with countries=plant.countries.all %}
+        {% if countries %}
+            <div class="card-flags">
+                {% for country in countries %}
+                    <img src="{{ country.flag.url }}" alt="{{ country.name }}" title="{{ country.name }}" class="flag flag-sm">
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
 </a>

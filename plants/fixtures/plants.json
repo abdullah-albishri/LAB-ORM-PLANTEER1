@@ -9,8 +9,15 @@
       "image": "plants/date_palm.jpg",
       "category": "tree",
       "is_edible": true,
-      "native_to": "Saudi Arabia, Iraq, Egypt, North Africa",
-      "created_at": "2026-11-02T10:00:00Z"
+      "created_at": "2026-11-02T10:00:00Z",
+      "countries": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
     }
   },
   {
@@ -23,8 +30,15 @@
       "image": "plants/olive.jpg",
       "category": "tree",
       "is_edible": true,
-      "native_to": "Mediterranean Basin, Levant",
-      "created_at": "2026-11-03T10:00:00Z"
+      "created_at": "2026-11-03T10:00:00Z",
+      "countries": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
     }
   },
   {
@@ -37,8 +51,12 @@
       "image": "plants/neem.jpg",
       "category": "tree",
       "is_edible": false,
-      "native_to": "India, Pakistan, Bangladesh",
-      "created_at": "2026-11-04T10:00:00Z"
+      "created_at": "2026-11-04T10:00:00Z",
+      "countries": [
+        13,
+        14,
+        15
+      ]
     }
   },
   {
@@ -51,8 +69,12 @@
       "image": "plants/mango.jpg",
       "category": "fruit",
       "is_edible": true,
-      "native_to": "South Asia (India, Myanmar)",
-      "created_at": "2026-11-05T10:00:00Z"
+      "created_at": "2026-11-05T10:00:00Z",
+      "countries": [
+        13,
+        16,
+        15
+      ]
     }
   },
   {
@@ -65,8 +87,12 @@
       "image": "plants/pomegranate.jpg",
       "category": "fruit",
       "is_edible": true,
-      "native_to": "Iran, Afghanistan, Northern India",
-      "created_at": "2026-11-06T10:00:00Z"
+      "created_at": "2026-11-06T10:00:00Z",
+      "countries": [
+        17,
+        18,
+        13
+      ]
     }
   },
   {
@@ -79,8 +105,12 @@
       "image": "plants/strawberry.jpg",
       "category": "fruit",
       "is_edible": true,
-      "native_to": "Europe and the Americas (hybrid)",
-      "created_at": "2026-11-07T10:00:00Z"
+      "created_at": "2026-11-07T10:00:00Z",
+      "countries": [
+        19,
+        20,
+        21
+      ]
     }
   },
   {
@@ -93,8 +123,12 @@
       "image": "plants/tomato.jpg",
       "category": "vegetable",
       "is_edible": true,
-      "native_to": "Western South America",
-      "created_at": "2026-11-08T10:00:00Z"
+      "created_at": "2026-11-08T10:00:00Z",
+      "countries": [
+        22,
+        23,
+        21
+      ]
     }
   },
   {
@@ -107,8 +141,11 @@
       "image": "plants/carrot.jpg",
       "category": "vegetable",
       "is_edible": true,
-      "native_to": "Iran, Afghanistan",
-      "created_at": "2026-11-09T10:00:00Z"
+      "created_at": "2026-11-09T10:00:00Z",
+      "countries": [
+        17,
+        18
+      ]
     }
   },
   {
@@ -121,8 +158,11 @@
       "image": "plants/spinach.jpg",
       "category": "vegetable",
       "is_edible": true,
-      "native_to": "Central and Western Asia (Persia)",
-      "created_at": "2026-11-10T10:00:00Z"
+      "created_at": "2026-11-10T10:00:00Z",
+      "countries": [
+        17,
+        18
+      ]
     }
   },
   {
@@ -135,8 +175,12 @@
       "image": "plants/basil.jpg",
       "category": "herb",
       "is_edible": true,
-      "native_to": "India, Tropical Asia",
-      "created_at": "2026-11-11T10:00:00Z"
+      "created_at": "2026-11-11T10:00:00Z",
+      "countries": [
+        13,
+        24,
+        25
+      ]
     }
   },
   {
@@ -149,8 +193,13 @@
       "image": "plants/mint.jpg",
       "category": "herb",
       "is_edible": true,
-      "native_to": "Europe, Asia, Africa",
-      "created_at": "2026-11-12T10:00:00Z"
+      "created_at": "2026-11-12T10:00:00Z",
+      "countries": [
+        19,
+        13,
+        3,
+        6
+      ]
     }
   },
   {
@@ -163,8 +212,13 @@
       "image": "plants/rosemary.jpg",
       "category": "herb",
       "is_edible": true,
-      "native_to": "Mediterranean region",
-      "created_at": "2026-11-13T10:00:00Z"
+      "created_at": "2026-11-13T10:00:00Z",
+      "countries": [
+        7,
+        8,
+        9,
+        6
+      ]
     }
   },
   {
@@ -177,8 +231,13 @@
       "image": "plants/rose.jpg",
       "category": "flower",
       "is_edible": false,
-      "native_to": "Asia, Europe, North America",
-      "created_at": "2026-11-14T10:00:00Z"
+      "created_at": "2026-11-14T10:00:00Z",
+      "countries": [
+        26,
+        17,
+        20,
+        19
+      ]
     }
   },
   {
@@ -191,8 +250,13 @@
       "image": "plants/orchid.jpg",
       "category": "flower",
       "is_edible": false,
-      "native_to": "Southeast Asia, Philippines, Northern Australia",
-      "created_at": "2026-11-15T10:00:00Z"
+      "created_at": "2026-11-15T10:00:00Z",
+      "countries": [
+        27,
+        25,
+        28,
+        24
+      ]
     }
   },
   {
@@ -205,8 +269,11 @@
       "image": "plants/sunflower.jpg",
       "category": "flower",
       "is_edible": true,
-      "native_to": "North and Central America",
-      "created_at": "2026-11-16T10:00:00Z"
+      "created_at": "2026-11-16T10:00:00Z",
+      "countries": [
+        20,
+        29
+      ]
     }
   },
   {
@@ -219,8 +286,12 @@
       "image": "plants/aloe_vera.jpg",
       "category": "succulent",
       "is_edible": false,
-      "native_to": "Arabian Peninsula",
-      "created_at": "2026-11-17T10:00:00Z"
+      "created_at": "2026-11-17T10:00:00Z",
+      "countries": [
+        1,
+        31,
+        32
+      ]
     }
   },
   {
@@ -233,8 +304,10 @@
       "image": "plants/prickly_pear.jpg",
       "category": "succulent",
       "is_edible": true,
-      "native_to": "Mexico",
-      "created_at": "2026-11-18T10:00:00Z"
+      "created_at": "2026-11-18T10:00:00Z",
+      "countries": [
+        29
+      ]
     }
   },
   {
@@ -247,8 +320,11 @@
       "image": "plants/echeveria.jpg",
       "category": "succulent",
       "is_edible": false,
-      "native_to": "Mexico, Central America",
-      "created_at": "2026-11-19T10:00:00Z"
+      "created_at": "2026-11-19T10:00:00Z",
+      "countries": [
+        29,
+        30
+      ]
     }
   },
   {

@@ -1,6 +1,18 @@
 from django.db import models
 
 
+class Country(models.Model):
+    name = models.CharField(max_length=128, unique=True)
+    flag = models.ImageField(upload_to="flags/", default="flags/default.svg")
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name_plural = "countries"
+
+    def __str__(self):
+        return self.name
+
+
 class Plant(models.Model):
     class Category(models.TextChoices):
         TREE = "tree", "Tree"
@@ -16,7 +28,7 @@ class Plant(models.Model):
     image = models.ImageField(upload_to="plants/", default="plants/default.jpg")
     category = models.CharField(max_length=32, choices=Category.choices, default=Category.TREE)
     is_edible = models.BooleanField(default=False)
-    native_to = models.CharField(max_length=256, blank=True)
+    countries = models.ManyToManyField(Country, related_name="plants", blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
